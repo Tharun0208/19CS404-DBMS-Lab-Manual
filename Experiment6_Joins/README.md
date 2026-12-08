@@ -53,124 +53,231 @@ ON table1.column = table2.column;
 ```
 
 **Question 1**
---
--- Paste Question 1 here
+---
+<img width="1112" height="608" alt="image" src="https://github.com/user-attachments/assets/4b64c14f-4844-4bd7-8e5f-cf67d9f91bae" />
 
-```sql
--- Paste your SQL code below for Question 1
+
+```
+SELECT 
+    customer.cust_name AS "Customer Name", 
+    customer.city AS "city", 
+    salesman.name AS "Salesman", 
+    salesman.commission
+FROM 
+    customer
+JOIN 
+    salesman
+ON 
+    customer.salesman_id = salesman.salesman_id
+WHERE 
+    salesman.commission > 0.12;
 ```
 
 **Output:**
 
-![Output1](output.png)
+<img width="885" height="467" alt="image" src="https://github.com/user-attachments/assets/b7c245ba-1f88-4297-a126-541d88f9daec" />
+
 
 **Question 2**
 ---
--- Paste Question 2 here
+<img width="1333" height="448" alt="image" src="https://github.com/user-attachments/assets/31619b05-249d-4a5d-8966-ff6ba8401f39" />
 
-```sql
--- Paste your SQL code below for Question 2
+
+```
+SELECT 
+    patients.date_of_birth, 
+    appointments.*
+FROM 
+    patients
+JOIN 
+    appointments
+ON 
+    patients.patient_id = appointments.patient_id
+WHERE 
+    patients.first_name = 'Alice';
 ```
 
 **Output:**
-
-![Output2](output.png)
+<img width="1143" height="220" alt="image" src="https://github.com/user-attachments/assets/e74c1f25-d15d-4218-86fb-6d3b5a0726e9" />
 
 **Question 3**
 ---
--- Paste Question 3 here
+<img width="890" height="655" alt="image" src="https://github.com/user-attachments/assets/434cb7ee-22e4-434f-a20d-ea558abd2fa0" />
 
-```sql
--- Paste your SQL code below for Question 3
+
+```
+SELECT 
+    orders.ord_no, 
+    orders.ord_date, 
+    orders.purch_amt, 
+    customer.cust_name AS "Customer Name", 
+    customer.grade, 
+    salesman.name AS "Salesman", 
+    salesman.commission
+FROM 
+    orders
+JOIN 
+    customer ON orders.customer_id = customer.customer_id
+JOIN 
+    salesman ON orders.salesman_id = salesman.salesman_id;
 ```
 
 **Output:**
+<img width="1318" height="761" alt="image" src="https://github.com/user-attachments/assets/66c84c7f-e33d-45cd-8e38-e21dbcbc9cb7" />
 
-![Output3](output.png)
 
 **Question 4**
 ---
--- Paste Question 4 here
+<img width="1215" height="385" alt="image" src="https://github.com/user-attachments/assets/1bb6550b-9949-47ca-81c0-dc7d228a9a15" />
 
-```sql
--- Paste your SQL code below for Question 4
+
+```
+SELECT 
+    customer.cust_name, 
+    customer.city, 
+    customer.grade, 
+    salesman.name AS "Salesman", 
+    salesman.city AS "city"
+FROM 
+    customer
+JOIN 
+    salesman ON customer.salesman_id = salesman.salesman_id
+WHERE 
+    customer.grade < 300
+ORDER BY 
+    customer.customer_id ASC;
 ```
 
 **Output:**
+<img width="1026" height="462" alt="image" src="https://github.com/user-attachments/assets/3f5460b2-15da-4eb7-9372-437fb0358cf6" />
 
-![Output4](output.png)
 
 **Question 5**
 ---
--- Paste Question 5 here
+<img width="1297" height="273" alt="image" src="https://github.com/user-attachments/assets/14ab263a-f620-479a-adb0-a03c22828088" />
 
-```sql
--- Paste your SQL code below for Question 5
+
+```
+SELECT 
+    s.name
+FROM 
+    salesman AS s
+LEFT JOIN 
+    customer AS c ON s.salesman_id = c.salesman_id
+WHERE 
+    c.city = 'London';
 ```
 
 **Output:**
+<img width="270" height="267" alt="image" src="https://github.com/user-attachments/assets/5eda9efc-cefb-47d9-8909-edc79be298af" />
 
-![Output5](output.png)
 
 **Question 6**
 ---
--- Paste Question 6 here
+<img width="971" height="259" alt="image" src="https://github.com/user-attachments/assets/99fa1e35-689a-46b0-a211-33199473152e" />
 
-```sql
--- Paste your SQL code below for Question 6
+
+```
+SELECT 
+    c.cust_name
+FROM 
+    customer AS c
+LEFT JOIN 
+    orders AS o ON c.customer_id = o.customer_id;
 ```
 
 **Output:**
+<img width="274" height="759" alt="image" src="https://github.com/user-attachments/assets/dafd57cb-b1fa-4f91-95eb-8b6cb1b2174d" />
 
-![Output6](output.png)
 
 **Question 7**
 ---
--- Paste Question 7 here
+<img width="1560" height="360" alt="image" src="https://github.com/user-attachments/assets/e1212763-21ba-430c-a79c-0f194e50f7d4" />
 
-```sql
--- Paste your SQL code below for Question 7
+
+```
+SELECT 
+    p.first_name AS patient_name, 
+    t.*
+FROM 
+    patients AS p
+INNER JOIN 
+    test_results AS t ON p.patient_id = t.patient_id;
 ```
 
 **Output:**
+<img width="1370" height="367" alt="image" src="https://github.com/user-attachments/assets/3485566d-25b0-4039-8c3b-4a69b0165965" />
 
-![Output7](output.png)
 
 **Question 8**
 ---
--- Paste Question 8 here
+<img width="1154" height="459" alt="image" src="https://github.com/user-attachments/assets/d8452e63-4407-45ce-936e-3a32efe63cd1" />
 
-```sql
--- Paste your SQL code below for Question 8
+
+```
+SELECT 
+    c.cust_name, 
+    c.city AS city, 
+    c.grade, 
+    s.name AS Salesman, 
+    s.city AS city
+FROM 
+    customer c
+LEFT JOIN 
+    salesman s 
+ON 
+    c.salesman_id = s.salesman_id
+ORDER BY 
+    c.customer_id ASC;
 ```
 
 **Output:**
+<img width="1202" height="657" alt="image" src="https://github.com/user-attachments/assets/73641377-3962-4ebb-ae44-ddd3eebb484f" />
 
-![Output8](output.png)
 
 **Question 9**
 ---
--- Paste Question 9 here
+<img width="1300" height="435" alt="image" src="https://github.com/user-attachments/assets/c76d97ed-42fb-4399-a8c5-0edad8bc9d74" />
 
-```sql
--- Paste your SQL code below for Question 9
+
+```
+SELECT 
+    p.admission_date, 
+    s.surgery_date
+FROM 
+    patients p
+INNER JOIN 
+    surgeries s 
+ON 
+    p.patient_id = s.patient_id;
 ```
 
 **Output:**
+<img width="555" height="368" alt="image" src="https://github.com/user-attachments/assets/b6b7ba67-2127-4c56-ba4d-87055769ad92" />
 
-![Output9](output.png)
 
 **Question 10**
 ---
--- Paste Question 10 here
+<img width="1041" height="464" alt="image" src="https://github.com/user-attachments/assets/dbe9ef9a-a88b-4959-b5ae-8dd67a2f8c18" />
 
-```sql
--- Paste your SQL code below for Question 10
+
+```
+SELECT 
+    c.cust_name AS "Customer Name", 
+    c.city, 
+    s.name AS "Salesman", 
+    s.commission
+FROM 
+    customer c
+JOIN 
+    salesman s 
+ON 
+    c.salesman_id = s.salesman_id;
 ```
 
 **Output:**
+<img width="1037" height="660" alt="image" src="https://github.com/user-attachments/assets/4de901d3-64a0-4761-b350-445a260cbe57" />
 
-![Output10](output.png)
 
 
 ## RESULT
